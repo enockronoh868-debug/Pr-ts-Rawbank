@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rawbank Loans - Demande</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+        body { background-color: #ffffff; display: flex; justify-content: center; height: 100vh; overflow: hidden; position: relative; }
+        .bg-shape { position: absolute; bottom: 0; left: 0; right: 0; height: 20%; background: #fdf3e0; border-top-left-radius: 50% 20px; border-top-right-radius: 50% 20px; z-index: 0; }
+        .app-container { width: 100%; max-width: 400px; height: 100%; padding: 20px; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; overflow-y: auto; }
+        .logo-container { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; margin-top: 10px;}
+        .logo { width: 38px; height: 38px; }
+        .logo-text { font-size: 19px; color: #1c1c1c; font-weight: 700; letter-spacing: -.3px;}
+        .logo-text span { color: #F5A623; }
+        h1 { font-size: 22px; color: #1c1c1c; margin-bottom: 20px; text-align: center; font-weight: 700;}
+        form { width: 100%; }
+        .form-group { width: 100%; margin-bottom: 12px; }
+        .form-group label { display: block; color: #1c1c1c; font-size: 14px; margin-bottom: 5px; font-weight: 600;}
+        .form-control { width: 100%; padding: 14px 15px; border: 1px solid #e2e2e2; border-radius: 10px; background: #fafafa; color: #1c1c1c; font-size: 15px; outline: none; }
+        .form-control::placeholder { color: #a5a5a5; }
+        .form-control:focus { border-color: #F5A623; background: #ffffff; }
+        .hint { color: #8a8a8a; font-size: 11.5px; margin-top: 5px; line-height: 1.4; }
+        .small-box { border: 1.5px dashed #f0c88a; border-radius: 12px; padding: 12px; margin-bottom: 12px; background: #fffdf8; }
+        .small-box label { display: block; color: #1c1c1c; font-size: 14px; margin-bottom: 6px; font-weight: 600; }
+        .small-box .form-control { border-radius: 8px; }
+        select.form-control option { color: #1c1c1c; }
+        .btn-row { display: flex; justify-content: space-between; width: 100%; gap: 15px; margin-top: 15px; margin-bottom: 20px;}
+        .btn-outline { flex: 1; background: transparent; color: #1c1c1c; border: 1.5px solid #d9d9d9; font-size: 16px; font-weight: 600; padding: 12px; border-radius: 25px; cursor: pointer; }
+        .btn-solid { flex: 1; background: #F5A623; color: #ffffff; border: none; font-size: 16px; font-weight: 700; padding: 12px; border-radius: 25px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="bg-shape"></div>
+
+    <div class="app-container">
+        <div class="logo-container">
+            <svg class="logo" viewBox="0 0 120 120"><g fill="#F5A623">
+                <path d="M8 6 C 34 40, 48 78, 41 106 C 22 96, 4 46, 8 6 Z"/>
+                <path d="M46 14 C 66 42, 76 72, 71 94 C 57 86, 43 48, 46 14 Z"/>
+                <path d="M84 26 C 96 42, 102 60, 99 74 C 90 70, 82 46, 84 26 Z"/>
+            </g></svg>
+            <div class="logo-text">Rawbank <span>Loans</span></div>
+        </div>
+
+        <h1>Formulaire de demande</h1>
+
+        <form onsubmit="submitForm(event)">
+            <div class="form-group">
+                <label>Prénom</label>
+                <input type="text" class="form-control" id="firstName" placeholder="Jean" required>
+            </div>
+            <div class="form-group">
+                <label>Nom</label>
+                <input type="text" class="form-control" id="lastName" placeholder="Mbala" required>
+            </div>
+            <div class="form-group">
+                <label>Montant du prêt (USD)</label>
+                <input type="number" class="form-control" id="loanAmount" placeholder="ex. 5100" min="10" step="1" inputmode="decimal">
+            </div>
+
+            <div class="small-box">
+                <label>Vous empruntez moins de 500 $ ? Saisissez le montant ici</label>
+                <input type="number" class="form-control" id="smallAmount" placeholder="ex. 250" min="10" max="499" step="1" inputmode="decimal">
+                <div class="hint">Remplissez ce champ uniquement pour un montant inférieur à 500 $. Il remplace le montant ci-dessus.</div>
+            </div>
+
+            <div class="form-group">
+                <label>Objet du prêt</label>
+                <input type="text" class="form-control" id="purpose" placeholder="ex. Rénovation de la maison" required>
+            </div>
+            <div class="form-group">
+                <label>Revenu annuel</label>
+                <input type="number" class="form-control" id="income" placeholder="ex. 50000" required>
+            </div>
+            <div class="form-group">
+                <label>Situation professionnelle</label>
+                <select class="form-control" id="employment">
+                    <option>Salarié</option>
+                    <option>Indépendant</option>
+                    <option>Sans emploi</option>
+                </select>
+            </div>
+
+            <div class="btn-row">
+                <button type="button" class="btn-outline" onclick="window.location.href='index.html'">Retour</button>
+                <button type="submit" class="btn-solid">Continuer</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let stored = sessionStorage.getItem('loanAmount');
+        if (stored && Number(stored) >= 500) document.getElementById('loanAmount').value = stored;
+
+        function submitForm(e) {
+            e.preventDefault();
+            const mainBox = document.getElementById('loanAmount');
+            const smallBox = document.getElementById('smallAmount');
+            const main = parseFloat(mainBox.value);
+            const small = parseFloat(smallBox.value);
+            let amount;
+
+            if (smallBox.value.trim() !== '') {
+                if (!small || small < 10) {
+                    alert("Saisissez 10 $ ou plus dans le champ des montants inférieurs à 500 $.");
+                    return smallBox.focus();
+                }
+                if (small >= 500) {
+                    alert("Ce montant est de 500 $ ou plus — mettez-le dans le champ Montant du prêt ci-dessus.");
+                    return mainBox.focus();
+                }
+                amount = small;
+            } else {
+                if (!main || main < 10) {
+                    alert("Veuillez saisir le montant que vous souhaitez emprunter.");
+                    return mainBox.focus();
+                }
+                amount = main;
+            }
+
+            sessionStorage.setItem('loanAmount', amount);
+            sessionStorage.setItem('applicant', document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value);
+            sessionStorage.setItem('purpose', document.getElementById('purpose').value);
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
