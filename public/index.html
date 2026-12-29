@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rawbank Loans - Simulateur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+        body { background-color: #ffffff; display: flex; justify-content: center; height: 100vh; overflow: hidden; position: relative; }
+        .bg-shape { position: absolute; bottom: 0; left: 0; right: 0; height: 30%; background: #fdf3e0; border-top-left-radius: 50% 20px; border-top-right-radius: 50% 20px; z-index: 0; }
+        .app-container { width: 100%; max-width: 400px; height: 100%; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; overflow-y: auto;}
+        .logo-container { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; margin-top: 10px;}
+        .logo { width: 44px; height: 44px; }
+        .logo-text { font-size: 21px; color: #1c1c1c; font-weight: 700; letter-spacing: -.3px;}
+        .logo-text span { color: #F5A623; }
+        h1 { font-size: 24px; color: #1c1c1c; margin-bottom: 5px; text-align: center; font-weight: 700;}
+        p { color: #6b6b6b; font-size: 14px; margin-bottom: 25px; text-align: center; }
+        .calc-card { width: 100%; border: 1.5px solid #f0e0c4; border-radius: 20px; padding: 20px; margin-bottom: 25px; background: #fffdf8; }
+        .slider-group { margin-bottom: 20px; }
+        .slider-header { display: flex; justify-content: space-between; color: #1c1c1c; font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+        .slider-header span:last-child { color: #F5A623; }
+        input[type=range] { width: 100%; -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 24px; width: 24px; border-radius: 50%; background: #F5A623; cursor: pointer; margin-top: -9px; box-shadow: 0 2px 5px rgba(0,0,0,0.15);}
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 5px; background: #f2e3c9; border-radius: 3px; }
+        .divider { height: 1px; background: #f0e6d6; margin: 20px 0; }
+        .result-group { display: flex; justify-content: space-between; color: #1c1c1c; font-size: 18px; font-weight: 600; }
+        .result-group span:last-child { color: #F5A623; }
+        .btn-main { width: 80%; background: #F5A623; color: #ffffff; font-size: 18px; font-weight: 700; padding: 15px; border: none; border-radius: 30px; cursor: pointer; box-shadow: 0 4px 15px rgba(245,166,35,0.3); margin-top: auto; margin-bottom: 20px;}
+    </style>
+</head>
+<body>
+    <div class="bg-shape"></div>
+
+    <div class="app-container">
+        <div class="logo-container">
+            <svg class="logo" viewBox="0 0 120 120"><g fill="#F5A623">
+                <path d="M8 6 C 34 40, 48 78, 41 106 C 22 96, 4 46, 8 6 Z"/>
+                <path d="M46 14 C 66 42, 76 72, 71 94 C 57 86, 43 48, 46 14 Z"/>
+                <path d="M84 26 C 96 42, 102 60, 99 74 C 90 70, 82 46, 84 26 Z"/>
+            </g></svg>
+            <div class="logo-text">Rawbank <span>Loans</span></div>
+        </div>
+
+        <h1>Simulateur de prêt</h1>
+        <p>Estimez vos mensualités</p>
+
+        <div class="calc-card">
+            <div class="slider-group">
+                <div class="slider-header">
+                    <span>Montant du prêt</span>
+                    <span id="amountDisplay">$5 100</span>
+                </div>
+                <input type="range" id="amountSlider" min="500" max="50000" step="100" value="5100" oninput="calculate()">
+            </div>
+
+            <div class="slider-group">
+                <div class="slider-header">
+                    <span>Durée (mois)</span>
+                    <span id="termDisplay">12</span>
+                </div>
+                <input type="range" id="termSlider" min="3" max="60" step="3" value="12" oninput="calculate()">
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="result-group">
+                <span>Mensualité</span>
+                <span id="paymentDisplay">$443,64</span>
+            </div>
+        </div>
+
+        <button class="btn-main" onclick="window.location.href='application.html'">Faire une demande</button>
+    </div>
+
+    <script>
+        function fmt(n, dec) {
+            return '$' + n.toLocaleString('fr-FR', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
+        }
+        function calculate() {
+            let amount = parseFloat(document.getElementById('amountSlider').value);
+            let term = parseFloat(document.getElementById('termSlider').value);
+            
+            document.getElementById('amountDisplay').innerText = fmt(amount);
+            document.getElementById('termDisplay').innerText = term;
+
+            let rate = 0.045 / 12; 
+            let payment = amount * rate * Math.pow(1 + rate, term) / (Math.pow(1 + rate, term) - 1);
+            
+            document.getElementById('paymentDisplay').innerText = fmt(payment, 2);
+
+            sessionStorage.setItem('loanAmount', amount);
+            sessionStorage.setItem('loanTerm', term);
+        }
+        calculate();
+    </script>
+</body>
+</html>
